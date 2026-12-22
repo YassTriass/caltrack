@@ -6,7 +6,8 @@
   <meta name="description" content="CalTrack: Catatan kalori, protein, dan makro harian dengan analisa foto makanan." />
   <meta name="theme-color" content="#F4F6F8" id="meta-theme-color" />
   <title>CalTrack: Catatan Kalori dan Protein Harian</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314284B'/%3E%3Crect x='6' y='21' width='20' height='3.5' rx='1.75' fill='%2367E8F9'/%3E%3Ctext x='16' y='17' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='13' fill='%23FFFFFF'%3ECT%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="apple-touch-icon" href="./logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,7 +35,15 @@
     <header class="site-header">
       <div class="header-inner">
         <div class="brand-group">
-          <h1 class="brand-wordmark">CalTrack</h1>
+          <div class="brand-lockup">
+            <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="15" fill="var(--plate-bg)"/>
+              <circle cx="32" cy="32" r="17" stroke="var(--plate-track)" stroke-width="6.5"/>
+              <path d="M44.02 44.02 A17 17 0 1 1 44.02 19.98" stroke="var(--plate-ink)" stroke-width="6.5" stroke-linecap="round"/>
+              <rect x="39" y="28.75" width="13" height="6.5" rx="3.25" fill="var(--plate-fill)"/>
+            </svg>
+            <h1 class="brand-wordmark">CalTrack</h1>
+          </div>
           <p id="header-subtitle" class="brand-target tabular">Target 2.200 kkal, 140g protein</p>
         </div>
 
