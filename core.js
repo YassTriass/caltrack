@@ -1,4 +1,4 @@
-// Pure logic, validation, CSV export, and localStorage persistence for CalTrack.
+// Pure logic, validation, CSV export, theme preference, and localStorage persistence for CalTrack.
 // Loaded via <script src="./core.js"> in browser and require("./core.js") in Node tests.
 (function (root, factory) {
   const api = factory();
@@ -14,14 +14,14 @@
     carbs: 260,
     fat: 65,
     currentWeight: 76,
-    targetWeight: "68–70",
+    targetWeight: "68-70",
   };
 
   const MEAL_CATEGORIES = [
-    { key: "Sarapan", icon: "🌅", desc: "Energi pagi" },
-    { key: "Makan Siang", icon: "☀️", desc: "Utama siang" },
-    { key: "Makan Malam", icon: "🌙", desc: "Pemulihan malam" },
-    { key: "Camilan", icon: "🍌", desc: "Sela / pre-workout" },
+    { key: "Sarapan", slot: "Pagi", desc: "Asupan awal hari" },
+    { key: "Makan Siang", slot: "Siang", desc: "Menu utama siang" },
+    { key: "Makan Malam", slot: "Malam", desc: "Pemulihan malam" },
+    { key: "Camilan", slot: "Sela", desc: "Sela atau pra-latihan" },
   ];
 
   const VALID_CATEGORIES = new Set(MEAL_CATEGORIES.map((c) => c.key));
@@ -30,6 +30,7 @@
     entries: "caltrack_entries_v1",
     targets: "caltrack_targets_v1",
     apiKey: "caltrack_gemini_key_v1",
+    theme: "caltrack_theme_v1",
   };
 
   function todayStr(now = new Date()) {
@@ -203,7 +204,7 @@
         protein: 22,
         carbs: 56,
         fat: 12,
-        tip: "Pisahkan kerupuk atau cukup 1–2 keping untuk menghemat kalori.",
+        tip: "Pisahkan kerupuk atau cukup 1 sampai 2 keping agar kalori tetap terjaga.",
         thumb: "",
         isSample: true,
         createdAt: now - 3000,
@@ -313,6 +314,26 @@
     }
   }
 
+  function loadTheme(storage, prefersDark = false) {
+    try {
+      const saved = storage.getItem(STORAGE_KEYS.theme);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // fall through to preference
+    }
+    return prefersDark ? "dark" : "light";
+  }
+
+  function saveTheme(storage, theme) {
+    if (theme !== "light" && theme !== "dark") return false;
+    try {
+      storage.setItem(STORAGE_KEYS.theme, theme);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   return {
     DEFAULT_TARGETS,
     MEAL_CATEGORIES,
@@ -334,5 +355,7 @@
     saveEntries,
     saveTargets,
     saveApiKey,
+    loadTheme,
+    saveTheme,
   };
 });

@@ -1,493 +1,401 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CalTrack — Pelacak kalori, protein, dan makro harian dengan analisa foto makanan AI." />
-  <meta name="theme-color" content="#0b1015" />
-  <title>CalTrack — Pelacak Kalori &amp; Protein AI</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23090d11' stroke-width='2.8'/%3E%3C/svg%3E" />
-  <!-- shortcut: uses Tailwind Play CDN for zero-build GitHub Pages hosting; switch to Tailwind CLI if bundle size or offline PWA support is needed. -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="CalTrack: Jurnal kalori, protein, dan makro harian dengan analisa foto makanan." />
+  <meta name="theme-color" content="#F4EFE6" id="meta-theme-color" />
+  <title>CalTrack: Jurnal Kalori dan Protein Harian</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23A83E1F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='18' fill='%23FFFDF9'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
-          }
+    // Apply saved theme before first paint to prevent flash between light and dark modes.
+    (function () {
+      try {
+        var saved = localStorage.getItem("caltrack_theme_v1");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          var m = document.getElementById("meta-theme-color");
+          if (m) m.setAttribute("content", "#141210");
         }
-      }
-    };
+      } catch (e) {}
+    })();
   </script>
-  <style>
-    * { -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #090d11;
-      color: #f1f5f9;
-      overscroll-behavior-y: none;
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid #34d399;
-      outline-offset: 2px;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass-card {
-      background: rgba(17, 24, 32, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-    }
-    .ring-progress {
-      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
-    .bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
-  </style>
 </head>
-<body class="min-h-screen flex justify-center bg-[#090d11]">
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten</a>
 
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-[#0b1015] shadow-2xl border-x border-white/5">
-
+  <div class="app-shell">
     <!-- Top Header -->
-    <header class="sticky top-0 z-30 glass-card border-t-0 border-x-0 px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <h1 class="brand-wordmark">CalTrack</h1>
+          <p id="header-subtitle" class="brand-target tabular">Target 2.200 kkal, 140g P</p>
         </div>
-        <div>
-          <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">CalTrack</h1>
-          <p id="header-subtitle" class="text-[11px] text-emerald-400 font-medium leading-tight">Target: 2.200 kkal • 140g P</p>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <button type="button" data-tab="today" aria-current="page" class="nav-tab">Hari Ini</button>
+          <button type="button" data-tab="scan" class="nav-tab">Catat Makanan</button>
+          <button type="button" data-tab="target" class="nav-tab">Target &amp; Data</button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="btn-theme-toggle" type="button" class="icon-btn" aria-pressed="false" aria-label="Ubah ke tema gelap">
+            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <span id="theme-toggle-text" class="theme-label">Gelap</span>
+          </button>
         </div>
       </div>
-      <span id="sync-badge" class="text-[10px] font-medium px-2.5 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-white/10 flex items-center gap-1.5">
-        <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span id="sync-text">Lokal</span>
-      </span>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-safe">
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
 
       <!-- ==================== TAB 1: HARI INI ==================== -->
-      <section id="tab-today" class="space-y-4">
-
-        <!-- Date Navigation Bar -->
-        <div class="flex items-center justify-between glass-card rounded-2xl px-2 py-2">
-          <button id="btn-prev-day" type="button" class="p-2 rounded-xl hover:bg-white/5 active:scale-95 transition text-slate-300" aria-label="Hari sebelumnya">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      <section id="tab-today" aria-label="Catatan hari ini">
+        <div class="date-bar">
+          <button id="btn-prev-day" type="button" class="icon-btn" aria-label="Hari sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/>
             </svg>
           </button>
-          <button id="btn-go-today" type="button" class="flex flex-col items-center px-3 py-1 rounded-xl hover:bg-white/5 transition">
-            <span id="date-label" class="text-sm font-bold text-white">Hari Ini</span>
-            <span id="date-sub" class="text-[11px] text-slate-400">Memuat tanggal...</span>
+          <button id="btn-go-today" type="button" class="date-center">
+            <span id="date-label" class="date-primary">Hari Ini</span>
+            <span id="date-sub" class="date-secondary">Memuat tanggal...</span>
           </button>
-          <button id="btn-next-day" type="button" class="p-2 rounded-xl hover:bg-white/5 active:scale-95 transition text-slate-300" aria-label="Hari berikutnya">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          <button id="btn-next-day" type="button" class="icon-btn" aria-label="Hari berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/>
             </svg>
           </button>
         </div>
 
-        <!-- Daily Progress Summary Card -->
-        <div class="glass-card rounded-3xl p-5 shadow-xl">
-          <div class="flex items-center gap-5">
-            <div class="relative w-32 h-32 flex-shrink-0">
-              <svg class="w-full h-full" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" />
-                <circle id="cal-ring" class="ring-progress" cx="60" cy="60" r="50" fill="none"
-                  stroke="#10b981" stroke-width="11" stroke-linecap="round"
-                  stroke-dasharray="314.16" stroke-dashoffset="314.16" />
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span id="cal-remaining" class="text-2xl font-extrabold text-white leading-none">2.200</span>
-                <span id="cal-remaining-label" class="text-[10px] font-medium text-emerald-400 mt-1">kkal tersisa</span>
-              </div>
+        <div class="today-grid">
+          <!-- Focal Point: Daily Calorie & Macro Ledger -->
+          <aside class="ledger-summary" aria-label="Ringkasan kalori dan makro">
+            <p class="ledger-kicker">Sisa jatah harian</p>
+            <div class="calorie-hero-row">
+              <p id="cal-remaining" class="calorie-big tabular">2.200</p>
+              <span id="cal-remaining-label" class="calorie-status-label">kkal tersisa</span>
             </div>
 
-            <div class="flex-1 space-y-3">
-              <div class="flex justify-between items-end border-b border-white/10 pb-2">
-                <div>
-                  <p class="text-[11px] text-slate-400">Terpakai</p>
-                  <p id="cal-consumed" class="text-lg font-bold text-white leading-tight">0 <span class="text-xs font-normal text-slate-400">kkal</span></p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[11px] text-slate-400">Target</p>
-                  <p id="cal-target-display" class="text-sm font-semibold text-emerald-400 leading-tight">2.200</p>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span>Berat Saat Ini → Target</span>
-                <span id="weight-badge" class="font-semibold text-slate-200">76 → 68–70 kg</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Horizontal Progress Bars for Macros -->
-          <div class="mt-5 pt-4 border-t border-white/10 space-y-3.5">
-            <div>
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="font-semibold text-emerald-400 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Protein
-                </span>
-                <span class="text-slate-300"><strong id="macro-p-val" class="text-white">0</strong> / <span id="macro-p-target">140</span> g</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden">
-                <div id="macro-p-bar" class="bar-fill h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 0%"></div>
-              </div>
+            <div class="progress-track" role="progressbar" aria-label="Persentase kalori terpakai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cal-progress-bar">
+              <div id="cal-progress-fill" class="progress-fill"></div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3.5">
+            <div class="calorie-meta tabular">
+              <span>Terpakai <strong id="cal-consumed">0 kkal</strong></span>
+              <span>Target <strong id="cal-target-display">2.200 kkal</strong></span>
+            </div>
+
+            <div class="macro-list tabular">
               <div>
-                <div class="flex justify-between text-[11px] mb-1.5">
-                  <span class="font-semibold text-amber-400 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Karbo
-                  </span>
-                  <span class="text-slate-300"><strong id="macro-c-val" class="text-white">0</strong>/<span id="macro-c-target">260</span>g</span>
+                <div class="macro-row-head">
+                  <span class="macro-name macro-name--protein">Protein</span>
+                  <span class="macro-nums"><strong id="macro-p-val">0</strong> / <span id="macro-p-target">140</span> g</span>
                 </div>
-                <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
-                  <div id="macro-c-bar" class="bar-fill h-full bg-amber-400 rounded-full" style="width: 0%"></div>
+                <div class="macro-track">
+                  <div id="macro-p-bar" class="macro-fill macro-fill--protein"></div>
                 </div>
               </div>
 
               <div>
-                <div class="flex justify-between text-[11px] mb-1.5">
-                  <span class="font-semibold text-rose-400 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Lemak
-                  </span>
-                  <span class="text-slate-300"><strong id="macro-f-val" class="text-white">0</strong>/<span id="macro-f-target">65</span>g</span>
+                <div class="macro-row-head">
+                  <span class="macro-name macro-name--carbs">Karbohidrat</span>
+                  <span class="macro-nums"><strong id="macro-c-val">0</strong> / <span id="macro-c-target">260</span> g</span>
                 </div>
-                <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
-                  <div id="macro-f-bar" class="bar-fill h-full bg-rose-400 rounded-full" style="width: 0%"></div>
+                <div class="macro-track">
+                  <div id="macro-c-bar" class="macro-fill macro-fill--carbs"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="macro-row-head">
+                  <span class="macro-name macro-name--fat">Lemak</span>
+                  <span class="macro-nums"><strong id="macro-f-val">0</strong> / <span id="macro-f-target">65</span> g</span>
+                </div>
+                <div class="macro-track">
+                  <div id="macro-f-bar" class="macro-fill macro-fill--fat"></div>
                 </div>
               </div>
             </div>
+
+            <div class="weight-strip tabular">
+              <span>Berat badan ke target</span>
+              <strong id="weight-badge">76 ke 68-70 kg</strong>
+            </div>
+          </aside>
+
+          <!-- Right Column: Meal Ledger -->
+          <div class="journal-column">
+            <div id="storage-error-banner" class="hidden notice-bar notice-bar--error" role="alert">
+              <p>Penyimpanan lokal browser tidak tersedia atau penuh. Ekspor data dan hapus catatan lama agar catatan baru tidak hilang.</p>
+            </div>
+
+            <div id="sample-banner" class="hidden notice-bar">
+              <p><strong>Data contoh sedang tampil</strong> supaya format catatan langsung terlihat. Hapus kapan saja untuk mulai dari kosong.</p>
+              <button id="btn-clear-samples" type="button" class="btn btn--secondary">Hapus Contoh</button>
+            </div>
+
+            <div id="empty-day-state" class="hidden empty-day-box">
+              <h2>Belum ada catatan untuk tanggal ini</h2>
+              <p>Foto makananmu untuk estimasi otomatis atau catat manual kalori dan proteinnya.</p>
+              <button id="btn-empty-add" type="button" class="btn btn--primary">Catat Makanan Pertama</button>
+            </div>
+
+            <div id="meals-container" class="meals-ledger"></div>
           </div>
         </div>
-
-        <!-- Sample Data Banner -->
-        <div id="sample-banner" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-2.5 flex items-center justify-between gap-3">
-          <p class="text-[11px] text-emerald-200 leading-snug">
-            <strong>Data contoh aktif</strong> biar tampilan langsung terisi. Kamu bisa hapus sekali klik.
-          </p>
-          <button id="btn-clear-samples" type="button" class="flex-shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 transition">
-            Hapus Contoh
-          </button>
-        </div>
-
-        <!-- Meal Category Lists -->
-        <div id="meals-container" class="space-y-4"></div>
       </section>
 
-      <!-- ==================== TAB 2: SCAN / TAMBAH MAKANAN ==================== -->
-      <section id="tab-scan" class="hidden space-y-4">
-
-        <!-- Sub-tab Switcher -->
-        <div class="glass-card rounded-2xl p-1 grid grid-cols-2 gap-1">
-          <button id="subtab-ai" type="button" aria-pressed="true" class="py-2.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition shadow-sm">
-            Foto Makanan (AI)
-          </button>
-          <button id="subtab-manual" type="button" aria-pressed="false" class="py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">
-            Input Manual
-          </button>
+      <!-- ==================== TAB 2: CATAT / SCAN MAKANAN ==================== -->
+      <section id="tab-scan" class="hidden narrow-panel panel-stack" aria-label="Catat makanan">
+        <div class="segmented" role="group" aria-label="Metode pencatatan makanan">
+          <button id="subtab-ai" type="button" aria-pressed="true" class="segmented-btn">Foto Makanan (AI)</button>
+          <button id="subtab-manual" type="button" aria-pressed="false" class="segmented-btn">Input Manual</button>
         </div>
 
         <!-- AI Photo Panel -->
-        <div id="panel-ai" class="space-y-4">
-          <div id="ai-key-warning" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/25 px-3.5 py-2.5 flex items-center justify-between gap-3">
-            <p class="text-[11px] text-amber-200 leading-snug">
-              <strong>Gemini API Key belum diisi.</strong> Tambahkan di tab Target untuk mengaktifkan analisa foto AI.
-            </p>
-            <button id="btn-goto-apikey" type="button" class="flex-shrink-0 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition">
-              Atur Key
-            </button>
+        <div id="panel-ai" class="panel-stack">
+          <div id="ai-key-warning" class="hidden notice-bar">
+            <p><strong>Gemini API Key belum diisi.</strong> Simpan API key milikmu di tab Target &amp; Data untuk memakai analisa foto.</p>
+            <button id="btn-goto-apikey" type="button" class="btn btn--secondary">Buka Pengaturan Key</button>
           </div>
 
-          <div class="glass-card rounded-3xl p-4 space-y-4">
-            <div id="upload-zone" class="relative rounded-2xl border-2 border-dashed border-white/15 bg-slate-900/60 overflow-hidden transition hover:border-emerald-500/50">
-              <div id="upload-placeholder" class="py-10 px-4 flex flex-col items-center justify-center text-center">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3">
-                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  </svg>
-                </div>
-                <p class="text-sm font-bold text-white">Foto Makananmu</p>
-                <p class="text-xs text-slate-400 mt-1 max-w-[230px]">AI akan menghitung estimasi kalori, protein, karbohidrat, lemak, dan memberi tips diet.</p>
-                <div class="mt-4 flex gap-2.5">
-                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 focus-within:ring-2 focus-within:ring-emerald-300">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                    </svg>
+          <div class="panel-card panel-stack">
+            <div id="upload-zone" class="upload-box">
+              <div id="upload-placeholder" class="upload-empty">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <h3>Ambil atau pilih foto makanan</h3>
+                <p>Gemini Vision memperkirakan kalori, protein, karbohidrat, lemak, dan satu saran porsi yang bisa kamu koreksi sebelum disimpan.</p>
+                <div class="upload-actions">
+                  <label class="btn btn--primary file-trigger">
                     Ambil Foto
                     <input id="input-camera" type="file" accept="image/*" capture="environment" class="sr-only" />
                   </label>
-                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-semibold text-xs border border-white/10 transition flex items-center gap-1.5 focus-within:ring-2 focus-within:ring-emerald-300">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    Galeri
+                  <label class="btn btn--secondary file-trigger">
+                    Pilih dari Galeri
                     <input id="input-gallery" type="file" accept="image/*" class="sr-only" />
                   </label>
                 </div>
               </div>
 
-              <div id="preview-wrapper" class="hidden relative">
-                <img id="food-preview-img" src="" alt="Preview makanan" class="w-full h-56 object-cover" />
-                <button id="btn-remove-img" type="button" class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-black/70 text-white text-xs font-semibold backdrop-blur-md hover:bg-black/90 transition">
-                  Ganti Foto
-                </button>
+              <div id="preview-wrapper" class="hidden preview-wrap">
+                <img id="food-preview-img" src="" alt="Pratinjau foto makanan" width="640" height="400" class="preview-img" />
+                <button id="btn-remove-img" type="button" class="btn btn--secondary preview-change-btn">Ganti Foto</button>
               </div>
             </div>
 
-            <div>
-              <label for="ai-notes" class="block text-xs font-semibold text-slate-300 mb-1.5">Catatan tambahan (opsional)</label>
-              <input id="ai-notes" type="text"
-                placeholder="Contoh: nasi setengah porsi, tanpa kulit, tambah 1 telur rebus..."
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 transition" />
+            <div class="field">
+              <label for="ai-notes">Catatan tambahan untuk AI (opsional)</label>
+              <input id="ai-notes" type="text" placeholder="Contoh: nasi setengah porsi, dada tanpa kulit, tambah 1 telur rebus" />
             </div>
 
-            <button id="btn-analyze-ai" type="button"
-              class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-              <span id="ai-btn-text">Analisa dengan AI</span>
+            <div id="ai-loading-state" class="hidden loading-box" role="status" aria-live="polite" aria-busy="true">
+              Sedang menganalisa foto dengan Gemini Vision. Biasanya memerlukan 3 sampai 8 detik.
+            </div>
+
+            <div id="ai-error-state" class="hidden notice-bar notice-bar--error" role="alert">
+              <p id="ai-error-text">Analisa foto gagal.</p>
+              <button id="btn-error-manual" type="button" class="btn btn--secondary">Pakai Input Manual</button>
+            </div>
+
+            <button id="btn-analyze-ai" type="button" class="btn btn--primary btn--full">
+              <span id="ai-btn-text">Analisa Foto Makanan</span>
             </button>
           </div>
         </div>
 
         <!-- Editable Food Form -->
-        <div id="food-form-card" class="hidden glass-card rounded-3xl p-4 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 id="form-title" class="text-sm font-bold text-white flex items-center gap-2">
-              <span id="form-title-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="form-title-text">Hasil Analisa — Cek &amp; Simpan</span>
-            </h2>
-            <span id="form-mode-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">AI</span>
+        <div id="food-form-card" class="hidden panel-card panel-stack">
+          <div>
+            <h2 id="form-title-text" class="panel-title">Cek Hasil Analisa dan Simpan</h2>
+            <p id="form-subtitle-text" class="panel-subtitle">Sesuaikan nama, porsi, atau angka nutrisi sebelum masuk ke catatan harian.</p>
           </div>
 
-          <div id="ai-tip-box" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3">
-            <p class="text-[11px] font-bold text-emerald-400 mb-0.5">Tips Diet</p>
-            <p id="ai-tip-text" class="text-xs text-slate-200 leading-relaxed"></p>
+          <div id="ai-tip-box" class="hidden tip-box">
+            <p class="tip-box-title">Catatan Porsi</p>
+            <p id="ai-tip-text"></p>
           </div>
 
           <input type="hidden" id="edit-entry-id" value="" />
 
-          <div class="space-y-3">
-            <div>
-              <label for="food-name" class="block text-xs font-medium text-slate-400 mb-1">Nama Makanan</label>
-              <input id="food-name" type="text" maxlength="120" placeholder="Contoh: Nasi Ayam Bakar Lalapan"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500" />
-            </div>
+          <div class="field">
+            <label for="food-name">Nama makanan</label>
+            <input id="food-name" type="text" maxlength="120" placeholder="Contoh: Nasi ayam bakar lalapan" />
+          </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="food-portion" class="block text-xs font-medium text-slate-400 mb-1">Estimasi Porsi</label>
-                <input id="food-portion" type="text" maxlength="80" placeholder="1 piring sedang"
-                  class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500" />
-              </div>
-              <div>
-                <label for="food-category" class="block text-xs font-medium text-slate-400 mb-1">Waktu Makan</label>
-                <select id="food-category"
-                  class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500">
-                  <option value="Sarapan">Sarapan</option>
-                  <option value="Makan Siang" selected>Makan Siang</option>
-                  <option value="Makan Malam">Makan Malam</option>
-                  <option value="Camilan">Camilan</option>
-                </select>
-              </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="food-portion">Estimasi porsi</label>
+              <input id="food-portion" type="text" maxlength="80" placeholder="Contoh: 1 piring sedang" />
             </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-3">
-                <label for="food-cal" class="block text-[11px] font-semibold text-emerald-400 mb-1">Kalori (kkal)</label>
-                <input id="food-cal" type="number" min="0" max="10000" inputmode="numeric" placeholder="0"
-                  class="w-full bg-transparent text-xl font-extrabold text-white" />
-              </div>
-              <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-3">
-                <label for="food-protein" class="block text-[11px] font-semibold text-emerald-300 mb-1">Protein (g)</label>
-                <input id="food-protein" type="number" min="0" max="1000" inputmode="numeric" placeholder="0"
-                  class="w-full bg-transparent text-xl font-extrabold text-white" />
-              </div>
-              <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-3">
-                <label for="food-carbs" class="block text-[11px] font-semibold text-amber-400 mb-1">Karbohidrat (g)</label>
-                <input id="food-carbs" type="number" min="0" max="2000" inputmode="numeric" placeholder="0"
-                  class="w-full bg-transparent text-xl font-extrabold text-white" />
-              </div>
-              <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-3">
-                <label for="food-fat" class="block text-[11px] font-semibold text-rose-400 mb-1">Lemak (g)</label>
-                <input id="food-fat" type="number" min="0" max="1000" inputmode="numeric" placeholder="0"
-                  class="w-full bg-transparent text-xl font-extrabold text-white" />
-              </div>
+            <div class="field">
+              <label for="food-category">Waktu makan</label>
+              <select id="food-category">
+                <option value="Sarapan">Sarapan</option>
+                <option value="Makan Siang" selected>Makan Siang</option>
+                <option value="Makan Malam">Makan Malam</option>
+                <option value="Camilan">Camilan</option>
+              </select>
             </div>
           </div>
 
-          <div class="flex gap-2.5 pt-2">
-            <button id="btn-cancel-form" type="button" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
-              Batal
-            </button>
-            <button id="btn-save-food" type="button" class="flex-[2] py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
-              Simpan ke Catatan
-            </button>
+          <div class="macro-inputs">
+            <div class="macro-input-cell">
+              <label for="food-cal">Kalori (kkal)</label>
+              <input id="food-cal" type="number" min="0" max="10000" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="macro-input-cell">
+              <label for="food-protein" class="macro-name--protein">Protein (g)</label>
+              <input id="food-protein" type="number" min="0" max="1000" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="macro-input-cell">
+              <label for="food-carbs" class="macro-name--carbs">Karbohidrat (g)</label>
+              <input id="food-carbs" type="number" min="0" max="2000" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="macro-input-cell">
+              <label for="food-fat" class="macro-name--fat">Lemak (g)</label>
+              <input id="food-fat" type="number" min="0" max="1000" inputmode="numeric" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-cancel-form" type="button" class="btn btn--secondary">Batal</button>
+            <button id="btn-save-food" type="button" class="btn btn--primary">Simpan ke Catatan</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: TARGET & PENGATURAN ==================== -->
-      <section id="tab-target" class="hidden space-y-4">
-
-        <!-- Target Form Card -->
-        <div class="glass-card rounded-3xl p-5 space-y-4">
+      <!-- ==================== TAB 3: TARGET & DATA ==================== -->
+      <section id="tab-target" class="hidden narrow-panel panel-stack" aria-label="Target harian dan pengelolaan data">
+        <div class="panel-card panel-stack">
           <div>
-            <h2 class="text-base font-extrabold text-white">Target Harian &amp; Profil</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Default sudah disesuaikan dengan rencana dietmu (turun bertahap &amp; tetap bertenaga).</p>
+            <h2 class="panel-title">Target Harian dan Profil</h2>
+            <p class="panel-subtitle">Semua angka disimpan lokal di browser perangkat ini dan langsung memperbarui ringkasan harian.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="set-cal" class="block text-xs font-medium text-slate-400 mb-1">Kalori (kkal/hari)</label>
-              <input id="set-cal" type="number" min="800" max="6000"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="set-cal">Kalori harian (kkal)</label>
+              <input id="set-cal" type="number" min="800" max="6000" inputmode="numeric" />
             </div>
-            <div>
-              <label for="set-protein" class="block text-xs font-medium text-emerald-400 mb-1">Protein (g/hari)</label>
-              <input id="set-protein" type="number" min="20" max="400"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+            <div class="field">
+              <label for="set-protein">Protein harian (g)</label>
+              <input id="set-protein" type="number" min="20" max="400" inputmode="numeric" />
             </div>
-            <div>
-              <label for="set-carbs" class="block text-xs font-medium text-amber-400 mb-1">Karbohidrat (g/hari)</label>
-              <input id="set-carbs" type="number" min="20" max="800"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+            <div class="field">
+              <label for="set-carbs">Karbohidrat harian (g)</label>
+              <input id="set-carbs" type="number" min="20" max="800" inputmode="numeric" />
             </div>
-            <div>
-              <label for="set-fat" class="block text-xs font-medium text-rose-400 mb-1">Lemak (g/hari)</label>
-              <input id="set-fat" type="number" min="15" max="250"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+            <div class="field">
+              <label for="set-fat">Lemak harian (g)</label>
+              <input id="set-fat" type="number" min="15" max="250" inputmode="numeric" />
             </div>
-          </div>
-
-          <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-3">
-            <div>
-              <label for="set-current-weight" class="block text-xs font-medium text-slate-400 mb-1">BB Saat Ini (kg)</label>
-              <input id="set-current-weight" type="number" step="0.1" min="20" max="300"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+            <div class="field">
+              <label for="set-current-weight">Berat saat ini (kg)</label>
+              <input id="set-current-weight" type="number" step="0.1" min="20" max="300" inputmode="decimal" />
             </div>
-            <div>
-              <label for="set-target-weight" class="block text-xs font-medium text-slate-400 mb-1">Target BB (kg)</label>
-              <input id="set-target-weight" type="text" maxlength="20" placeholder="68–70"
-                class="w-full rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-sm font-bold text-white focus:border-emerald-500" />
+            <div class="field">
+              <label for="set-target-weight">Target berat (kg)</label>
+              <input id="set-target-weight" type="text" maxlength="20" placeholder="68-70" />
             </div>
           </div>
 
-          <button id="btn-save-settings" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
-            Simpan Pengaturan Target
-          </button>
+          <button id="btn-save-settings" type="button" class="btn btn--primary btn--full">Simpan Target Harian</button>
         </div>
 
-        <!-- Gemini API Key (BYOK for Static Hosting) -->
-        <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="panel-card panel-stack">
           <div>
-            <h3 class="text-sm font-bold text-white">Gemini API Key (Analisa Foto AI)</h3>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
-              Disimpan hanya di browser perangkat ini (<code class="text-slate-300">localStorage</code>), tidak pernah dikirim ke server lain. Buat gratis di
-              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">Google AI Studio</a>.
+            <h2 class="panel-title">Gemini API Key (Analisa Foto)</h2>
+            <p class="panel-subtitle">
+              Key hanya disimpan di browser perangkat ini (localStorage) dan tidak pernah dikirim ke server pihak ketiga selain Google AI. Buat gratis di
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-link">Google AI Studio</a>.
             </p>
           </div>
-          <div class="flex gap-2">
-            <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..."
-              aria-label="Gemini API Key"
-              class="flex-1 rounded-xl bg-slate-900/90 border border-white/10 px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:border-emerald-500" />
-            <button id="btn-save-apikey" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
-              Simpan
-            </button>
+          <div class="field">
+            <label for="set-api-key">API Key</label>
+            <div class="inline-key-row">
+              <input id="set-api-key" type="password" class="input-mono" autocomplete="off" spellcheck="false" placeholder="AIza..." />
+              <button id="btn-save-apikey" type="button" class="btn btn--primary">Simpan Key</button>
+            </div>
           </div>
         </div>
 
-        <!-- Export & Data Management Card -->
-        <div class="glass-card rounded-3xl p-5 space-y-3">
-          <h3 class="text-sm font-bold text-white">Kelola Data Catatan</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="btn-export-csv" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              Ekspor CSV
-            </button>
-            <button id="btn-export-json" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              Ekspor JSON
-            </button>
+        <div class="panel-card panel-stack">
+          <div>
+            <h2 class="panel-title">Cadangan dan Hapus Data</h2>
+            <p class="panel-subtitle">Unduh seluruh catatan sebagai CSV untuk spreadsheet atau JSON sebagai cadangan lengkap.</p>
           </div>
-          <button id="btn-delete-all" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-semibold text-rose-400 transition">
-            Hapus Semua Catatan Makanan
-          </button>
+          <div class="field-grid-2">
+            <button id="btn-export-csv" type="button" class="btn btn--secondary">Ekspor CSV</button>
+            <button id="btn-export-json" type="button" class="btn btn--secondary">Ekspor JSON</button>
+          </div>
+          <button id="btn-delete-all" type="button" class="btn btn--danger btn--full">Hapus Semua Catatan Makanan</button>
         </div>
 
-        <!-- Storage Info -->
-        <div class="glass-card rounded-2xl p-3.5 text-[11px] text-slate-400 flex items-center justify-between">
-          <span>Total catatan tersimpan</span>
-          <span id="total-entries-count" class="font-bold text-slate-200">0 item</span>
+        <div class="meta-row tabular">
+          <span>Total catatan tersimpan di perangkat ini</span>
+          <strong id="total-entries-count">0 item</strong>
         </div>
       </section>
-
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 glass-card border-b-0 border-x-0 px-4 pt-2 pb-3 flex items-center justify-around">
-      <button data-tab="today" type="button" aria-current="page" class="nav-btn flex flex-col items-center gap-1 px-4 py-1 text-emerald-400 transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-        </svg>
-        <span class="text-[10px] font-bold">Hari Ini</span>
-      </button>
+    <footer class="app-footer">
+      <span>CalTrack menyimpan seluruh catatan secara lokal di browser perangkat ini.</span>
+      <span id="storage-status-footer">Penyimpanan lokal aktif</span>
+    </footer>
 
-      <button data-tab="scan" type="button" class="nav-btn -mt-7 w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center active:scale-95 transition border-4 border-[#0b1015]" aria-label="Scan atau Tambah Makanan">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+    <!-- Mobile Bottom Navigation (< 768px) -->
+    <nav class="mobile-nav" aria-label="Navigasi bawah">
+      <button type="button" data-tab="today" aria-current="page" class="mobile-nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
         </svg>
+        <span>Hari Ini</span>
       </button>
-
-      <button data-tab="target" type="button" class="nav-btn flex flex-col items-center gap-1 px-4 py-1 text-slate-400 hover:text-slate-200 transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+      <button type="button" data-tab="scan" class="mobile-nav-btn mobile-nav-btn--primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
         </svg>
-        <span class="text-[10px] font-semibold">Target</span>
+        <span>Catat</span>
+      </button>
+      <button type="button" data-tab="target" class="mobile-nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16M9 7a2 2 0 11-4 0 2 2 0 014 0zm10 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span>Target</span>
       </button>
     </nav>
 
     <!-- Toast Notification -->
-    <div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl border backdrop-blur-md transition-all"></div>
+    <div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-      <div class="w-full max-w-xs glass-card rounded-3xl p-5 space-y-4 shadow-2xl">
-        <h3 id="modal-title" class="text-base font-extrabold text-white">Konfirmasi</h3>
-        <p id="modal-message" class="text-xs text-slate-300 leading-relaxed"></p>
-        <div class="flex gap-2.5">
-          <button id="modal-cancel" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold hover:bg-slate-700 transition">
-            Batal
-          </button>
-          <button id="modal-ok" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-400 transition">
-            Ya, Lanjutkan
-          </button>
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal-backdrop hidden">
+      <div class="modal-dialog">
+        <h2 id="modal-title">Konfirmasi</h2>
+        <p id="modal-message"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel" type="button" class="btn btn--secondary">Batal</button>
+          <button id="modal-ok" type="button" class="btn btn--danger-solid">Ya, Lanjutkan</button>
         </div>
       </div>
     </div>
-
   </div>
 
   <script src="./core.js"></script>
@@ -500,12 +408,14 @@
       const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
       const AI_TIMEOUT_MS = 30000;
 
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       const loaded = Core.loadStore(window.localStorage);
       const state = {
         selectedDate: Core.todayStr(),
         targets: loaded.targets,
         entries: loaded.entries,
         apiKey: loaded.apiKey,
+        theme: Core.loadTheme(window.localStorage, prefersDark),
         activeTab: "today",
         scanSubTab: "ai",
         imageBase64: null,
@@ -516,40 +426,59 @@
       };
 
       let pendingModalAction = null;
+      let lastFocusedBeforeModal = null;
       let toastTimer = null;
+
+      // ==================== THEME ====================
+      function applyTheme(theme) {
+        state.theme = theme;
+        const isDark = theme === "dark";
+        if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+
+        const meta = $("meta-theme-color");
+        if (meta) meta.setAttribute("content", isDark ? "#141210" : "#F4EFE6");
+
+        const btn = $("btn-theme-toggle");
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("aria-label", isDark ? "Ubah ke tema terang" : "Ubah ke tema gelap");
+        $("theme-toggle-text").textContent = isDark ? "Terang" : "Gelap";
+        $("icon-sun").classList.toggle("hidden", !isDark);
+        $("icon-moon").classList.toggle("hidden", isDark);
+      }
+
+      $("btn-theme-toggle").addEventListener("click", () => {
+        const next = state.theme === "dark" ? "light" : "dark";
+        Core.saveTheme(window.localStorage, next);
+        applyTheme(next);
+      });
 
       // ==================== FEEDBACK & MODAL ====================
       function showToast(msg, type = "success") {
         const toast = $("toast");
         toast.textContent = msg;
-        toast.className = "fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl border backdrop-blur-md transition-all ";
-        if (type === "error") toast.className += "bg-rose-950/95 text-rose-200 border-rose-500/40";
-        else if (type === "info") toast.className += "bg-slate-900/95 text-slate-200 border-white/15";
-        else toast.className += "bg-emerald-950/95 text-emerald-200 border-emerald-500/40";
-        toast.classList.remove("hidden");
+        toast.className = "toast " + (type === "error" ? "toast--error" : type === "success" ? "toast--success" : "");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
-      }
-
-      function setSyncStatus(text, color = "emerald") {
-        $("sync-dot").className = `w-1.5 h-1.5 rounded-full ${color === "amber" ? "bg-amber-400" : color === "rose" ? "bg-rose-400" : "bg-emerald-400"}`;
-        $("sync-text").textContent = text;
+        toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
       }
 
       function openConfirmModal(title, message, onConfirm, okLabel = "Ya, Lanjutkan") {
+        lastFocusedBeforeModal = document.activeElement;
         $("modal-title").textContent = title;
         $("modal-message").textContent = message;
         $("modal-ok").textContent = okLabel;
         pendingModalAction = onConfirm;
         $("confirm-modal").classList.remove("hidden");
-        $("confirm-modal").classList.add("flex");
         $("modal-cancel").focus();
       }
 
       function closeConfirmModal() {
         $("confirm-modal").classList.add("hidden");
-        $("confirm-modal").classList.remove("flex");
         pendingModalAction = null;
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+          lastFocusedBeforeModal.focus();
+        }
+        lastFocusedBeforeModal = null;
       }
 
       $("modal-cancel").addEventListener("click", closeConfirmModal);
@@ -571,11 +500,15 @@
       function persistEntries() {
         const res = Core.saveEntries(window.localStorage, state.entries);
         if (!res.ok) {
-          setSyncStatus("Memori Penuh", "rose");
-          showToast("Penyimpanan browser penuh. Ekspor & hapus catatan lama.", "error");
-        } else if (res.trimmedThumbs && res.entries) {
-          state.entries = res.entries;
-          showToast("Sebagian thumbnail lama dihapus agar ruang cukup.", "info");
+          $("storage-error-banner").classList.remove("hidden");
+          $("storage-status-footer").textContent = "Memori browser penuh";
+          showToast("Penyimpanan browser penuh. Ekspor dan hapus catatan lama.", "error");
+        } else {
+          $("storage-error-banner").classList.add("hidden");
+          if (res.trimmedThumbs && res.entries) {
+            state.entries = res.entries;
+            showToast("Sebagian thumbnail lama dihapus agar ruang cukup.", "info");
+          }
         }
       }
 
@@ -629,15 +562,24 @@
 
       // ==================== GEMINI VISION ANALYSIS ====================
       // shortcut: BYOK client-side Gemini API call; add a serverless proxy if sharing with users who should not supply their own key.
+      function showAiError(msg) {
+        $("ai-error-text").textContent = msg;
+        $("ai-error-state").classList.remove("hidden");
+      }
+
+      function hideAiError() {
+        $("ai-error-state").classList.add("hidden");
+      }
+
       async function analyzeFoodWithAI() {
+        hideAiError();
         if (!state.apiKey) {
+          showAiError("Gemini API Key belum diisi. Simpan key di tab Target & Data dulu, atau gunakan Input Manual.");
           showToast("Isi Gemini API Key dulu di tab Target.", "error");
-          switchTab("target");
-          $("set-api-key").focus();
           return;
         }
         if (!state.imageBase64) {
-          showToast("Pilih atau ambil foto makanan dulu ya.", "error");
+          showAiError("Belum ada foto yang dipilih. Ambil foto atau pilih gambar dari galeri terlebih dahulu.");
           return;
         }
 
@@ -645,10 +587,11 @@
         const btnText = $("ai-btn-text");
         btn.disabled = true;
         btnText.textContent = "Menganalisa foto...";
+        $("ai-loading-state").classList.remove("hidden");
 
         const notes = $("ai-notes").value.trim();
         const prompt = `Analisa foto makanan Indonesia ini dengan teliti. ${notes ? `Catatan tambahan dari pengguna: "${notes}".` : ""}
-Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dalam kkal, protein/karbohidrat/lemak dalam gram bilangan bulat), serta 1 tips diet singkat dan praktis dalam bahasa Indonesia.`;
+Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dalam kkal, protein/karbohidrat/lemak dalam gram bilangan bulat), serta 1 tips diet singkat dan praktis dalam bahasa Indonesia tanpa simbol em dash.`;
 
         const payload = {
           contents: [{
@@ -708,18 +651,17 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
               continue;
             }
             if (response.status === 400 || response.status === 401 || response.status === 403) {
-              throw new Error("API Key tidak valid atau ditolak Gemini.");
+              throw new Error("API Key tidak valid atau ditolak Gemini. Cek kembali key di tab Target & Data.");
             }
-            throw new Error(`Server AI error (HTTP ${response.status}).`);
+            throw new Error(`Server AI merespons HTTP ${response.status}. Coba lagi beberapa saat.`);
           }
 
           const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
           const data = Core.parseAiResponse(rawText);
 
           $("edit-entry-id").value = "";
-          $("form-title-dot").className = "w-2 h-2 rounded-full bg-emerald-400";
-          $("form-title-text").textContent = "Hasil Analisa AI — Cek & Simpan";
-          $("form-mode-badge").textContent = "AI Vision";
+          $("form-title-text").textContent = "Cek Hasil Analisa dan Simpan";
+          $("form-subtitle-text").textContent = "Angka di bawah adalah estimasi AI. Koreksi jika porsimu berbeda.";
           $("food-name").value = data.name;
           $("food-portion").value = data.portion;
           $("food-cal").value = data.calories;
@@ -738,15 +680,17 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
           $("food-form-card").classList.remove("hidden");
           $("food-form-card").scrollIntoView({ behavior: "smooth", block: "start" });
-          showToast("Analisa selesai! Silakan cek sebelum simpan.");
+          showToast("Analisa selesai. Silakan cek sebelum simpan.");
         } catch (err) {
           const msg = err?.name === "AbortError"
-            ? "Waktu analisa habis. Cek koneksi atau pakai Input Manual."
-            : (err?.message || "Gagal menganalisa foto. Coba lagi atau pakai Input Manual.");
-          showToast(msg, "error");
+            ? "Waktu analisa habis (30 detik). Periksa koneksi internet atau gunakan Input Manual."
+            : (err?.message || "Gagal menganalisa foto. Coba lagi atau gunakan Input Manual.");
+          showAiError(msg);
+          showToast("Gagal menganalisa foto.", "error");
         } finally {
           btn.disabled = false;
-          btnText.textContent = "Analisa dengan AI";
+          btnText.textContent = "Analisa Foto Makanan";
+          $("ai-loading-state").classList.add("hidden");
         }
       }
 
@@ -783,7 +727,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
           showToast("Catatan berhasil diperbarui.");
         } else {
           state.entries.push(normalized);
-          showToast("Makanan tersimpan ke catatan!");
+          showToast("Makanan tersimpan ke catatan.");
         }
 
         persistEntries();
@@ -826,7 +770,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         Core.saveTargets(window.localStorage, state.targets);
         populateSettingsForm();
         renderAll();
-        showToast("Target harian berhasil disimpan!");
+        showToast("Target harian berhasil disimpan.");
       }
 
       function saveApiKeySetting() {
@@ -853,7 +797,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
       function renderAll() {
         const { calories: tCal, protein: tP, carbs: tC, fat: tF } = state.targets;
-        $("header-subtitle").textContent = `Target: ${tCal.toLocaleString("id-ID")} kkal • ${tP}g P`;
+        $("header-subtitle").textContent = `Target ${tCal.toLocaleString("id-ID")} kkal, ${tP}g P`;
 
         const df = Core.formatDateIndo(state.selectedDate);
         $("date-label").textContent = df.label;
@@ -861,19 +805,21 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
         const totals = Core.calcDayTotals(state.entries, state.selectedDate);
         const remaining = tCal - totals.calories;
-        const circumference = 2 * Math.PI * 50;
-        const pct = Math.min(1, Math.max(0, totals.calories / tCal));
-        const ring = $("cal-ring");
-        ring.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
-        ring.setAttribute("stroke", remaining < 0 ? "#fb7185" : "#10b981");
+        const isOver = remaining < 0;
+        const pct = Math.min(100, Math.max(0, Math.round((totals.calories / tCal) * 100)));
 
         $("cal-remaining").textContent = Math.abs(remaining).toLocaleString("id-ID");
-        $("cal-remaining-label").textContent = remaining < 0 ? "kkal melebihi" : "kkal tersisa";
-        $("cal-remaining-label").className = `text-[10px] font-medium mt-1 ${remaining < 0 ? "text-rose-400" : "text-emerald-400"}`;
+        $("cal-remaining").classList.toggle("is-over", isOver);
+        $("cal-remaining-label").textContent = isOver ? "kkal melebihi target" : "kkal tersisa";
+        $("cal-remaining-label").classList.toggle("is-over", isOver);
 
-        $("cal-consumed").innerHTML = `${totals.calories.toLocaleString("id-ID")} <span class="text-xs font-normal text-slate-400">kkal</span>`;
-        $("cal-target-display").textContent = tCal.toLocaleString("id-ID");
-        $("weight-badge").textContent = `${state.targets.currentWeight} → ${state.targets.targetWeight} kg`;
+        $("cal-progress-bar").setAttribute("aria-valuenow", String(pct));
+        $("cal-progress-fill").style.width = `${pct}%`;
+        $("cal-progress-fill").classList.toggle("is-over", isOver);
+
+        $("cal-consumed").textContent = `${totals.calories.toLocaleString("id-ID")} kkal`;
+        $("cal-target-display").textContent = `${tCal.toLocaleString("id-ID")} kkal`;
+        $("weight-badge").textContent = `${state.targets.currentWeight} ke ${state.targets.targetWeight} kg`;
 
         $("macro-p-val").textContent = totals.protein;
         $("macro-p-target").textContent = tP;
@@ -888,78 +834,73 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         $("macro-f-bar").style.width = `${Math.min(100, (totals.fat / tF) * 100)}%`;
 
         $("sample-banner").classList.toggle("hidden", !state.entries.some((e) => e.isSample));
+        $("empty-day-state").classList.toggle("hidden", totals.dayEntries.length > 0);
         $("total-entries-count").textContent = `${state.entries.length} item`;
 
-        const container = $("meals-container");
-        container.innerHTML = Core.MEAL_CATEGORIES.map((cat) => {
+        $("meals-container").innerHTML = Core.MEAL_CATEGORIES.map((cat) => {
           const items = totals.dayEntries.filter((e) => e.category === cat.key);
           const catCal = items.reduce((acc, i) => acc + (Number(i.calories) || 0), 0);
           const catP = items.reduce((acc, i) => acc + (Number(i.protein) || 0), 0);
 
           const itemsHtml = items.length === 0
-            ? `<p class="px-4 py-3 text-xs text-slate-500">Belum ada catatan untuk ${cat.key.toLowerCase()}.</p>`
+            ? `<p class="meal-empty-row">Belum ada catatan ${cat.key.toLowerCase()}.</p>`
             : items.map((item) => {
                 const thumb = Core.safeThumbUrl(item.thumb);
                 const safeId = Core.esc(item.id);
+                const safeName = Core.esc(item.name);
                 return `
-                  <div class="px-4 py-3 border-t border-white/5 flex items-center gap-3">
-                    ${thumb
-                      ? `<img src="${thumb}" alt="${Core.esc(item.name)}" class="w-12 h-12 rounded-xl object-cover flex-shrink-0 border border-white/10" />`
-                      : `<div class="w-12 h-12 rounded-xl bg-slate-800/80 border border-white/5 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">${cat.icon}</div>`
-                    }
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <p class="text-sm font-bold text-white truncate">${Core.esc(item.name)}</p>
-                        ${item.isSample ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">contoh</span>` : ""}
+                  <article class="meal-item">
+                    ${thumb ? `<img src="${thumb}" alt="${safeName}" width="48" height="48" class="meal-thumb" />` : ""}
+                    <div class="meal-item-body">
+                      <div class="meal-item-head">
+                        <p class="meal-item-name">${safeName}</p>
+                        ${item.isSample ? `<span class="sample-tag">Contoh</span>` : ""}
                       </div>
-                      <p class="text-[11px] text-slate-400 truncate">
-                        ${Core.esc(item.portion || "1 porsi")} •
-                        <span class="text-emerald-400 font-semibold">P ${item.protein}g</span> ·
-                        <span class="text-amber-400">K ${item.carbs}g</span> ·
-                        <span class="text-rose-400">L ${item.fat}g</span>
-                      </p>
+                      <div class="meal-item-meta tabular">
+                        <span>${Core.esc(item.portion || "1 porsi")}</span>
+                        <span class="macro-chip-p">P ${item.protein}g</span>
+                        <span class="macro-chip-c">K ${item.carbs}g</span>
+                        <span class="macro-chip-f">L ${item.fat}g</span>
+                      </div>
                     </div>
-                    <div class="flex flex-col items-end flex-shrink-0 gap-1">
-                      <span class="text-sm font-extrabold text-white">${Number(item.calories).toLocaleString("id-ID")} <span class="text-[10px] font-normal text-slate-400">kkal</span></span>
-                      <div class="flex items-center gap-1">
-                        <button type="button" data-edit="${safeId}" class="btn-edit p-1 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-white/5 transition" aria-label="Edit ${Core.esc(item.name)}">
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    <div class="meal-item-side">
+                      <span class="meal-item-cal tabular">${Number(item.calories).toLocaleString("id-ID")} <span>kkal</span></span>
+                      <div class="row-actions">
+                        <button type="button" data-edit="${safeId}" class="row-icon-btn btn-edit" aria-label="Edit ${safeName}">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/>
                           </svg>
                         </button>
-                        <button type="button" data-del="${safeId}" class="btn-del p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-white/5 transition" aria-label="Hapus ${Core.esc(item.name)}">
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        <button type="button" data-del="${safeId}" class="row-icon-btn row-icon-btn--danger btn-del" aria-label="Hapus ${safeName}">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-1 0v14a1 1 0 01-1 1H10a1 1 0 01-1-1V6h6z"/>
                           </svg>
                         </button>
                       </div>
                     </div>
-                  </div>`;
+                  </article>`;
               }).join("");
 
           return `
-            <div class="glass-card rounded-3xl overflow-hidden">
-              <div class="px-4 py-3 flex items-center justify-between bg-white/[0.02]">
-                <div class="flex items-center gap-2">
-                  <span class="text-base" aria-hidden="true">${cat.icon}</span>
-                  <div>
-                    <h3 class="text-xs font-bold text-white leading-tight">${cat.key}</h3>
-                    <p class="text-[10px] text-slate-400 leading-tight">${cat.desc}</p>
-                  </div>
+            <div class="meal-group">
+              <div class="meal-group-header">
+                <div class="meal-group-title">
+                  <h3>${cat.key}</h3>
+                  <span class="meal-slot-tag">${cat.slot}</span>
                 </div>
-                <div class="flex items-center gap-2.5">
-                  <div class="text-right">
-                    <p class="text-xs font-bold text-white">${catCal.toLocaleString("id-ID")} kkal</p>
-                    <p class="text-[10px] text-emerald-400 font-medium">${catP}g P</p>
+                <div class="meal-group-right">
+                  <div class="meal-subtotal tabular">
+                    <span class="meal-subtotal-cal">${catCal.toLocaleString("id-ID")} kkal</span>
+                    <span class="meal-subtotal-p">${catP}g P</span>
                   </div>
-                  <button type="button" data-quick-add="${cat.key}" class="btn-quick-add w-7 h-7 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 flex items-center justify-center transition" aria-label="Tambah ${cat.key}">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                  <button type="button" data-quick-add="${cat.key}" class="icon-btn btn-quick-add" aria-label="Tambah ${cat.key}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
                     </svg>
                   </button>
                 </div>
               </div>
-              <div>${itemsHtml}</div>
+              ${itemsHtml}
             </div>`;
         }).join("");
       }
@@ -971,14 +912,9 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         $("tab-scan").classList.toggle("hidden", tabName !== "scan");
         $("tab-target").classList.toggle("hidden", tabName !== "target");
 
-        document.querySelectorAll(".nav-btn").forEach((btn) => {
-          const t = btn.getAttribute("data-tab");
-          const active = t === tabName;
-          if (active) btn.setAttribute("aria-current", "page");
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          if (btn.getAttribute("data-tab") === tabName) btn.setAttribute("aria-current", "page");
           else btn.removeAttribute("aria-current");
-          if (t === "scan") return;
-          btn.classList.toggle("text-emerald-400", active);
-          btn.classList.toggle("text-slate-400", !active);
         });
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -989,15 +925,12 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         const isAi = mode === "ai";
         $("subtab-ai").setAttribute("aria-pressed", String(isAi));
         $("subtab-manual").setAttribute("aria-pressed", String(!isAi));
-        $("subtab-ai").className = `py-2.5 rounded-xl text-xs transition ${isAi ? "font-bold bg-emerald-500 text-slate-950 shadow-sm" : "font-semibold text-slate-300 hover:text-white"}`;
-        $("subtab-manual").className = `py-2.5 rounded-xl text-xs transition ${!isAi ? "font-bold bg-emerald-500 text-slate-950 shadow-sm" : "font-semibold text-slate-300 hover:text-white"}`;
         $("panel-ai").classList.toggle("hidden", !isAi);
 
         if (!isAi) {
           $("edit-entry-id").value = "";
-          $("form-title-dot").className = "w-2 h-2 rounded-full bg-amber-400";
-          $("form-title-text").textContent = "Input Manual Makanan";
-          $("form-mode-badge").textContent = "Manual";
+          $("form-title-text").textContent = "Catat Makanan Manual";
+          $("form-subtitle-text").textContent = "Isi nama makanan dan estimasi nutrisi untuk tanggal yang sedang dipilih.";
           $("ai-tip-box").classList.add("hidden");
           $("food-form-card").classList.remove("hidden");
         } else if (!state.imageBase64 && !$("edit-entry-id").value) {
@@ -1010,9 +943,8 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         switchTab("scan");
         switchScanSubTab("manual");
         $("edit-entry-id").value = entry.id;
-        $("form-title-dot").className = "w-2 h-2 rounded-full bg-emerald-400";
         $("form-title-text").textContent = "Edit Catatan Makanan";
-        $("form-mode-badge").textContent = "Edit";
+        $("form-subtitle-text").textContent = "Perubahan akan langsung memperbarui total kalori harian.";
         $("food-name").value = entry.name || "";
         $("food-portion").value = entry.portion || "";
         $("food-category").value = entry.category || "Makan Siang";
@@ -1027,6 +959,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       }
 
       function resetScanForm() {
+        hideAiError();
         state.imageBase64 = null;
         state.thumbDataUrl = null;
         state.lastAiTip = "";
@@ -1067,7 +1000,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
           return;
         }
         downloadFile(`caltrack-catatan-${Core.todayStr()}.csv`, Core.buildCsv(state.entries), "text/csv;charset=utf-8;");
-        showToast("CSV berhasil diunduh!");
+        showToast("CSV berhasil diunduh.");
       }
 
       function exportJSON() {
@@ -1081,11 +1014,11 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
           entries: state.entries.map(({ thumb, ...rest }) => rest),
         };
         downloadFile(`caltrack-catatan-${Core.todayStr()}.json`, JSON.stringify(clean, null, 2), "application/json");
-        showToast("JSON berhasil diunduh!");
+        showToast("JSON berhasil diunduh.");
       }
 
       // ==================== EVENT LISTENERS ====================
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const tab = btn.getAttribute("data-tab");
           if (tab === "scan" && $("edit-entry-id").value) resetScanForm();
@@ -1129,9 +1062,18 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       });
 
       $("btn-clear-samples").addEventListener("click", clearSampleEntries);
+      $("btn-empty-add").addEventListener("click", () => {
+        resetScanForm();
+        switchTab("scan");
+      });
       $("btn-goto-apikey").addEventListener("click", () => {
         switchTab("target");
         $("set-api-key").focus();
+      });
+      $("btn-error-manual").addEventListener("click", () => {
+        hideAiError();
+        switchScanSubTab("manual");
+        $("food-name").focus();
       });
 
       $("subtab-ai").addEventListener("click", () => switchScanSubTab("ai"));
@@ -1139,6 +1081,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       $("food-category").addEventListener("change", () => { state.categoryLocked = true; });
 
       async function handleFileSelect(e) {
+        hideAiError();
         const file = e.target.files?.[0];
         if (!file) return;
         try {
@@ -1150,6 +1093,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
           $("upload-placeholder").classList.add("hidden");
           $("preview-wrapper").classList.remove("hidden");
         } catch (err) {
+          showAiError(err.message || "Gagal memuat foto.");
           showToast(err.message || "Gagal memuat foto.", "error");
         }
       }
@@ -1157,6 +1101,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       $("input-camera").addEventListener("change", handleFileSelect);
       $("input-gallery").addEventListener("change", handleFileSelect);
       $("btn-remove-img").addEventListener("click", () => {
+        hideAiError();
         state.imageBase64 = null;
         state.thumbDataUrl = null;
         $("input-camera").value = "";
@@ -1181,7 +1126,11 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       });
 
       // ==================== BOOTSTRAP ====================
-      setSyncStatus(loaded.storageAvailable ? "Tersimpan Lokal" : "Mode Memori", loaded.storageAvailable ? "emerald" : "amber");
+      applyTheme(state.theme);
+      if (!loaded.storageAvailable) {
+        $("storage-error-banner").classList.remove("hidden");
+        $("storage-status-footer").textContent = "Mode memori sementara";
+      }
       populateSettingsForm();
       updateAiKeyWarning();
       renderAll();

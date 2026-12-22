@@ -78,7 +78,13 @@ Core.saveEntries(store, []);
 const second = Core.loadStore(store, "2026-12-22");
 assert.strictEqual(second.entries.length, 0);
 
-// 7. Storage quota fallback strips thumbnails instead of losing entries
+// 7. Theme persistence & system fallback
+assert.strictEqual(Core.loadTheme(store, false), "light");
+assert.strictEqual(Core.loadTheme(store, true), "dark");
+Core.saveTheme(store, "dark");
+assert.strictEqual(Core.loadTheme(store, false), "dark");
+
+// 8. Storage quota fallback strips thumbnails instead of losing entries
 const tinyStore = makeMemoryStorage(420);
 const bigThumb = "data:image/jpeg;base64," + "A".repeat(400);
 const saveRes = Core.saveEntries(tinyStore, [
@@ -88,12 +94,14 @@ assert.strictEqual(saveRes.ok, true);
 assert.strictEqual(saveRes.trimmedThumbs, true);
 assert.strictEqual(saveRes.entries[0].thumb, "");
 
-// 8. Verify inline scripts in index.html have valid JS syntax
+// 9. Verify inline scripts in index.html have valid JS syntax and zero em dashes (R-02)
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+assert.strictEqual(html.includes("\u2014"), false, "Em dash found in index.html");
+assert.strictEqual(fs.readFileSync(path.join(__dirname, "core.js"), "utf8").includes("\u2014"), false, "Em dash found in core.js");
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((m) => m[1])
   .filter((s) => s.trim());
 assert.ok(inlineScripts.length >= 2);
 inlineScripts.forEach((src, i) => new vm.Script(src, { filename: `index-inline-${i}.js` }));
 
-console.log("All CalTrack core tests passed.");
+console.log("All CalTrack core and hygiene tests passed.");
