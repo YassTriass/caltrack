@@ -198,26 +198,14 @@ select:focus-visible,
   min-width: 0;
 }
 
-.brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.brand-heading {
+  margin: 0;
+  line-height: 0;
   flex-shrink: 0;
 }
 
 .brand-mark {
   display: block;
-  flex-shrink: 0;
-}
-
-.brand-wordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.38rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  line-height: 1.1;
 }
 
 .brand-target {
