@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CalTrack: Jurnal kalori, protein, dan makro harian dengan analisa foto makanan." />
-  <meta name="theme-color" content="#F4EFE6" id="meta-theme-color" />
-  <title>CalTrack: Jurnal Kalori dan Protein Harian</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23A83E1F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='18' fill='%23FFFDF9'%3EC%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="CalTrack: Catatan kalori, protein, dan makro harian dengan analisa foto makanan." />
+  <meta name="theme-color" content="#F4F6F8" id="meta-theme-color" />
+  <title>CalTrack: Catatan Kalori dan Protein Harian</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314284B'/%3E%3Crect x='6' y='21' width='20' height='3.5' rx='1.75' fill='%2367E8F9'/%3E%3Ctext x='16' y='17' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='13' fill='%23FFFFFF'%3ECT%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
-    // Apply saved theme before first paint to prevent flash between light and dark modes.
+    // Apply saved theme before first paint to prevent light/dark flash.
     (function () {
       try {
         var saved = localStorage.getItem("caltrack_theme_v1");
@@ -20,7 +20,7 @@
         if (dark) {
           document.documentElement.setAttribute("data-theme", "dark");
           var m = document.getElementById("meta-theme-color");
-          if (m) m.setAttribute("content", "#141210");
+          if (m) m.setAttribute("content", "#11161D");
         }
       } catch (e) {}
     })();
@@ -35,13 +35,13 @@
       <div class="header-inner">
         <div class="brand-group">
           <h1 class="brand-wordmark">CalTrack</h1>
-          <p id="header-subtitle" class="brand-target tabular">Target 2.200 kkal, 140g P</p>
+          <p id="header-subtitle" class="brand-target tabular">Target 2.200 kkal, 140g protein</p>
         </div>
 
         <nav class="desktop-nav" aria-label="Navigasi utama">
           <button type="button" data-tab="today" aria-current="page" class="nav-tab">Hari Ini</button>
           <button type="button" data-tab="scan" class="nav-tab">Catat Makanan</button>
-          <button type="button" data-tab="target" class="nav-tab">Target &amp; Data</button>
+          <button type="button" data-tab="target" class="nav-tab">Target dan Data</button>
         </nav>
 
         <div class="header-actions">
@@ -64,42 +64,40 @@
 
       <!-- ==================== TAB 1: HARI INI ==================== -->
       <section id="tab-today" aria-label="Catatan hari ini">
-        <div class="date-bar">
-          <button id="btn-prev-day" type="button" class="icon-btn" aria-label="Hari sebelumnya">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/>
-            </svg>
-          </button>
-          <button id="btn-go-today" type="button" class="date-center">
-            <span id="date-label" class="date-primary">Hari Ini</span>
-            <span id="date-sub" class="date-secondary">Memuat tanggal...</span>
-          </button>
-          <button id="btn-next-day" type="button" class="icon-btn" aria-label="Hari berikutnya">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/>
-            </svg>
-          </button>
-        </div>
-
         <div class="today-grid">
-          <!-- Focal Point: Daily Calorie & Macro Ledger -->
-          <aside class="ledger-summary" aria-label="Ringkasan kalori dan makro">
-            <p class="ledger-kicker">Sisa jatah harian</p>
-            <div class="calorie-hero-row">
-              <p id="cal-remaining" class="calorie-big tabular">2.200</p>
-              <span id="cal-remaining-label" class="calorie-status-label">kkal tersisa</span>
+          <!-- Focal Element: Calibrated Nutrition Scale Instrument -->
+          <aside class="scale-instrument" aria-label="Meter kalori dan makro harian">
+            <div class="scale-plate">
+              <div class="scale-plate-top">
+                <p class="scale-label">Sisa kalori hari ini</p>
+                <span id="cal-pct" class="scale-pct tabular">0% terpakai</span>
+              </div>
+
+              <div class="calorie-readout">
+                <p id="cal-remaining" class="calorie-big tabular">2.200</p>
+                <span id="cal-remaining-label" class="calorie-unit">kkal tersisa</span>
+              </div>
+
+              <div class="scale-meter-wrap">
+                <div class="scale-track" role="progressbar" aria-label="Persentase kalori terpakai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cal-progress-bar">
+                  <div id="cal-progress-fill" class="scale-fill"></div>
+                </div>
+                <div class="scale-ticks tabular" aria-hidden="true">
+                  <span>0%</span>
+                  <span>25%</span>
+                  <span>50%</span>
+                  <span>75%</span>
+                  <span>100%</span>
+                </div>
+              </div>
+
+              <div class="scale-footer-row tabular">
+                <span>Terpakai <strong id="cal-consumed">0 kkal</strong></span>
+                <span>Target <strong id="cal-target-display">2.200 kkal</strong></span>
+              </div>
             </div>
 
-            <div class="progress-track" role="progressbar" aria-label="Persentase kalori terpakai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cal-progress-bar">
-              <div id="cal-progress-fill" class="progress-fill"></div>
-            </div>
-
-            <div class="calorie-meta tabular">
-              <span>Terpakai <strong id="cal-consumed">0 kkal</strong></span>
-              <span>Target <strong id="cal-target-display">2.200 kkal</strong></span>
-            </div>
-
-            <div class="macro-list tabular">
+            <div class="macro-tray tabular">
               <div>
                 <div class="macro-row-head">
                   <span class="macro-name macro-name--protein">Protein</span>
@@ -112,7 +110,7 @@
 
               <div>
                 <div class="macro-row-head">
-                  <span class="macro-name macro-name--carbs">Karbohidrat</span>
+                  <span class="macro-name">Karbohidrat</span>
                   <span class="macro-nums"><strong id="macro-c-val">0</strong> / <span id="macro-c-target">260</span> g</span>
                 </div>
                 <div class="macro-track">
@@ -122,55 +120,71 @@
 
               <div>
                 <div class="macro-row-head">
-                  <span class="macro-name macro-name--fat">Lemak</span>
+                  <span class="macro-name">Lemak</span>
                   <span class="macro-nums"><strong id="macro-f-val">0</strong> / <span id="macro-f-target">65</span> g</span>
                 </div>
                 <div class="macro-track">
                   <div id="macro-f-bar" class="macro-fill macro-fill--fat"></div>
                 </div>
               </div>
-            </div>
 
-            <div class="weight-strip tabular">
-              <span>Berat badan ke target</span>
-              <strong id="weight-badge">76 ke 68-70 kg</strong>
+              <div class="weight-strip">
+                <span>Berat badan</span>
+                <strong id="weight-badge">76 ke 68-70 kg</strong>
+              </div>
             </div>
           </aside>
 
-          <!-- Right Column: Meal Ledger -->
+          <!-- Right Column: Date Switcher & Open Meal Stream -->
           <div class="journal-column">
+            <div class="date-bar">
+              <button id="btn-prev-day" type="button" class="icon-btn" aria-label="Hari sebelumnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              <button id="btn-go-today" type="button" class="date-center">
+                <span id="date-label" class="date-primary">Hari Ini</span>
+                <span id="date-sub" class="date-secondary">Memuat tanggal...</span>
+              </button>
+              <button id="btn-next-day" type="button" class="icon-btn" aria-label="Hari berikutnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+
             <div id="storage-error-banner" class="hidden notice-bar notice-bar--error" role="alert">
-              <p>Penyimpanan lokal browser tidak tersedia atau penuh. Ekspor data dan hapus catatan lama agar catatan baru tidak hilang.</p>
+              <p>Penyimpanan lokal browser penuh atau tidak aktif. Ekspor data dan hapus catatan lama agar catatan baru bisa disimpan.</p>
             </div>
 
             <div id="sample-banner" class="hidden notice-bar">
-              <p><strong>Data contoh sedang tampil</strong> supaya format catatan langsung terlihat. Hapus kapan saja untuk mulai dari kosong.</p>
+              <p><strong>Data contoh aktif</strong> agar format catatan langsung terlihat. Hapus sekali klik untuk mulai mencatat sendiri.</p>
               <button id="btn-clear-samples" type="button" class="btn btn--secondary">Hapus Contoh</button>
             </div>
 
             <div id="empty-day-state" class="hidden empty-day-box">
               <h2>Belum ada catatan untuk tanggal ini</h2>
-              <p>Foto makananmu untuk estimasi otomatis atau catat manual kalori dan proteinnya.</p>
+              <p>Foto makananmu untuk estimasi otomatis atau masukkan angka kalori dan protein secara manual.</p>
               <button id="btn-empty-add" type="button" class="btn btn--primary">Catat Makanan Pertama</button>
             </div>
 
-            <div id="meals-container" class="meals-ledger"></div>
+            <div id="meals-container" class="meals-stream"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: CATAT / SCAN MAKANAN ==================== -->
+      <!-- ==================== TAB 2: CATAT MAKANAN ==================== -->
       <section id="tab-scan" class="hidden narrow-panel panel-stack" aria-label="Catat makanan">
-        <div class="segmented" role="group" aria-label="Metode pencatatan makanan">
+        <div class="segmented" role="group" aria-label="Cara mencatat makanan">
           <button id="subtab-ai" type="button" aria-pressed="true" class="segmented-btn">Foto Makanan (AI)</button>
           <button id="subtab-manual" type="button" aria-pressed="false" class="segmented-btn">Input Manual</button>
         </div>
 
-        <!-- AI Photo Panel -->
         <div id="panel-ai" class="panel-stack">
           <div id="ai-key-warning" class="hidden notice-bar">
-            <p><strong>Gemini API Key belum diisi.</strong> Simpan API key milikmu di tab Target &amp; Data untuk memakai analisa foto.</p>
-            <button id="btn-goto-apikey" type="button" class="btn btn--secondary">Buka Pengaturan Key</button>
+            <p><strong>Gemini API Key belum diisi.</strong> Simpan key milikmu di tab Target dan Data agar analisa foto bisa berjalan.</p>
+            <button id="btn-goto-apikey" type="button" class="btn btn--secondary">Atur API Key</button>
           </div>
 
           <div class="panel-card panel-stack">
@@ -180,8 +194,8 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                   <circle cx="12" cy="13" r="3"/>
                 </svg>
-                <h3>Ambil atau pilih foto makanan</h3>
-                <p>Gemini Vision memperkirakan kalori, protein, karbohidrat, lemak, dan satu saran porsi yang bisa kamu koreksi sebelum disimpan.</p>
+                <h2>Ambil atau pilih foto makanan</h2>
+                <p>Gemini Vision menghitung estimasi kalori, protein, karbohidrat, dan lemak yang bisa langsung kamu koreksi sebelum disimpan.</p>
                 <div class="upload-actions">
                   <label class="btn btn--primary file-trigger">
                     Ambil Foto
@@ -206,12 +220,12 @@
             </div>
 
             <div id="ai-loading-state" class="hidden loading-box" role="status" aria-live="polite" aria-busy="true">
-              Sedang menganalisa foto dengan Gemini Vision. Biasanya memerlukan 3 sampai 8 detik.
+              Sedang menganalisa foto dengan Gemini Vision. Biasanya selesai dalam 3 sampai 8 detik.
             </div>
 
             <div id="ai-error-state" class="hidden notice-bar notice-bar--error" role="alert">
               <p id="ai-error-text">Analisa foto gagal.</p>
-              <button id="btn-error-manual" type="button" class="btn btn--secondary">Pakai Input Manual</button>
+              <button id="btn-error-manual" type="button" class="btn btn--secondary">Pindah ke Input Manual</button>
             </div>
 
             <button id="btn-analyze-ai" type="button" class="btn btn--primary btn--full">
@@ -261,32 +275,32 @@
               <input id="food-cal" type="number" min="0" max="10000" inputmode="numeric" placeholder="0" />
             </div>
             <div class="macro-input-cell">
-              <label for="food-protein" class="macro-name--protein">Protein (g)</label>
+              <label for="food-protein" class="is-protein">Protein (g)</label>
               <input id="food-protein" type="number" min="0" max="1000" inputmode="numeric" placeholder="0" />
             </div>
             <div class="macro-input-cell">
-              <label for="food-carbs" class="macro-name--carbs">Karbohidrat (g)</label>
+              <label for="food-carbs">Karbohidrat (g)</label>
               <input id="food-carbs" type="number" min="0" max="2000" inputmode="numeric" placeholder="0" />
             </div>
             <div class="macro-input-cell">
-              <label for="food-fat" class="macro-name--fat">Lemak (g)</label>
+              <label for="food-fat">Lemak (g)</label>
               <input id="food-fat" type="number" min="0" max="1000" inputmode="numeric" placeholder="0" />
             </div>
           </div>
 
           <div class="form-actions">
             <button id="btn-cancel-form" type="button" class="btn btn--secondary">Batal</button>
-            <button id="btn-save-food" type="button" class="btn btn--primary">Simpan ke Catatan</button>
+            <button id="btn-save-food" type="button" class="btn btn--primary">Simpan Catatan</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: TARGET & DATA ==================== -->
+      <!-- ==================== TAB 3: TARGET DAN DATA ==================== -->
       <section id="tab-target" class="hidden narrow-panel panel-stack" aria-label="Target harian dan pengelolaan data">
         <div class="panel-card panel-stack">
           <div>
             <h2 class="panel-title">Target Harian dan Profil</h2>
-            <p class="panel-subtitle">Semua angka disimpan lokal di browser perangkat ini dan langsung memperbarui ringkasan harian.</p>
+            <p class="panel-subtitle">Tersimpan lokal di browser perangkat ini dan langsung memperbarui meter harian.</p>
           </div>
 
           <div class="field-grid-2">
@@ -316,14 +330,14 @@
             </div>
           </div>
 
-          <button id="btn-save-settings" type="button" class="btn btn--primary btn--full">Simpan Target Harian</button>
+          <button id="btn-save-settings" type="button" class="btn btn--primary btn--full">Simpan Target</button>
         </div>
 
         <div class="panel-card panel-stack">
           <div>
-            <h2 class="panel-title">Gemini API Key (Analisa Foto)</h2>
+            <h2 class="panel-title">Gemini API Key untuk Analisa Foto</h2>
             <p class="panel-subtitle">
-              Key hanya disimpan di browser perangkat ini (localStorage) dan tidak pernah dikirim ke server pihak ketiga selain Google AI. Buat gratis di
+              Key hanya disimpan di perangkat ini (localStorage) dan hanya dikirim ke endpoint Google AI saat kamu menekan Analisa Foto. Buat gratis di
               <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="inline-link">Google AI Studio</a>.
             </p>
           </div>
@@ -331,7 +345,7 @@
             <label for="set-api-key">API Key</label>
             <div class="inline-key-row">
               <input id="set-api-key" type="password" class="input-mono" autocomplete="off" spellcheck="false" placeholder="AIza..." />
-              <button id="btn-save-apikey" type="button" class="btn btn--primary">Simpan Key</button>
+              <button id="btn-save-apikey" type="button" class="btn btn--primary">Simpan API Key</button>
             </div>
           </div>
         </div>
@@ -339,24 +353,24 @@
         <div class="panel-card panel-stack">
           <div>
             <h2 class="panel-title">Cadangan dan Hapus Data</h2>
-            <p class="panel-subtitle">Unduh seluruh catatan sebagai CSV untuk spreadsheet atau JSON sebagai cadangan lengkap.</p>
+            <p class="panel-subtitle">Unduh seluruh catatan ke CSV untuk spreadsheet atau JSON sebagai cadangan penuh.</p>
           </div>
           <div class="field-grid-2">
             <button id="btn-export-csv" type="button" class="btn btn--secondary">Ekspor CSV</button>
             <button id="btn-export-json" type="button" class="btn btn--secondary">Ekspor JSON</button>
           </div>
-          <button id="btn-delete-all" type="button" class="btn btn--danger btn--full">Hapus Semua Catatan Makanan</button>
+          <button id="btn-delete-all" type="button" class="btn btn--danger btn--full">Hapus Semua Catatan</button>
         </div>
 
         <div class="meta-row tabular">
-          <span>Total catatan tersimpan di perangkat ini</span>
+          <span>Total catatan di perangkat ini</span>
           <strong id="total-entries-count">0 item</strong>
         </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <span>CalTrack menyimpan seluruh catatan secara lokal di browser perangkat ini.</span>
+      <span>Seluruh catatan disimpan lokal di browser perangkat ini.</span>
       <span id="storage-status-footer">Penyimpanan lokal aktif</span>
     </footer>
 
@@ -392,7 +406,7 @@
         <p id="modal-message"></p>
         <div class="modal-actions">
           <button id="modal-cancel" type="button" class="btn btn--secondary">Batal</button>
-          <button id="modal-ok" type="button" class="btn btn--danger-solid">Ya, Lanjutkan</button>
+          <button id="modal-ok" type="button" class="btn btn--danger-solid">Ya, Hapus</button>
         </div>
       </div>
     </div>
@@ -437,7 +451,7 @@
         else document.documentElement.removeAttribute("data-theme");
 
         const meta = $("meta-theme-color");
-        if (meta) meta.setAttribute("content", isDark ? "#141210" : "#F4EFE6");
+        if (meta) meta.setAttribute("content", isDark ? "#11161D" : "#F4F6F8");
 
         const btn = $("btn-theme-toggle");
         btn.setAttribute("aria-pressed", String(isDark));
@@ -462,7 +476,7 @@
         toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
       }
 
-      function openConfirmModal(title, message, onConfirm, okLabel = "Ya, Lanjutkan") {
+      function openConfirmModal(title, message, onConfirm, okLabel = "Ya, Hapus") {
         lastFocusedBeforeModal = document.activeElement;
         $("modal-title").textContent = title;
         $("modal-message").textContent = message;
@@ -574,8 +588,8 @@
       async function analyzeFoodWithAI() {
         hideAiError();
         if (!state.apiKey) {
-          showAiError("Gemini API Key belum diisi. Simpan key di tab Target & Data dulu, atau gunakan Input Manual.");
-          showToast("Isi Gemini API Key dulu di tab Target.", "error");
+          showAiError("Gemini API Key belum diisi. Simpan key di tab Target dan Data dulu, atau pindah ke Input Manual.");
+          showToast("Isi Gemini API Key di tab Target dan Data.", "error");
           return;
         }
         if (!state.imageBase64) {
@@ -651,7 +665,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
               continue;
             }
             if (response.status === 400 || response.status === 401 || response.status === 403) {
-              throw new Error("API Key tidak valid atau ditolak Gemini. Cek kembali key di tab Target & Data.");
+              throw new Error("API Key tidak valid atau ditolak Gemini. Periksa kembali key di tab Target dan Data.");
             }
             throw new Error(`Server AI merespons HTTP ${response.status}. Coba lagi beberapa saat.`);
           }
@@ -680,13 +694,13 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
           $("food-form-card").classList.remove("hidden");
           $("food-form-card").scrollIntoView({ behavior: "smooth", block: "start" });
-          showToast("Analisa selesai. Silakan cek sebelum simpan.");
+          showToast("Analisa selesai. Periksa angka sebelum menyimpan.");
         } catch (err) {
           const msg = err?.name === "AbortError"
-            ? "Waktu analisa habis (30 detik). Periksa koneksi internet atau gunakan Input Manual."
-            : (err?.message || "Gagal menganalisa foto. Coba lagi atau gunakan Input Manual.");
+            ? "Waktu analisa habis (30 detik). Periksa koneksi internet atau pindah ke Input Manual."
+            : (err?.message || "Gagal menganalisa foto. Coba lagi atau pindah ke Input Manual.");
           showAiError(msg);
-          showToast("Gagal menganalisa foto.", "error");
+          showToast("Analisa foto gagal.", "error");
         } finally {
           btn.disabled = false;
           btnText.textContent = "Analisa Foto Makanan";
@@ -699,7 +713,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         const id = $("edit-entry-id").value;
         const name = $("food-name").value.trim();
         if (!name) {
-          showToast("Nama makanan wajib diisi.", "error");
+          showToast("Isi nama makanan terlebih dahulu.", "error");
           $("food-name").focus();
           return;
         }
@@ -724,10 +738,10 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         if (existing) {
           const idx = state.entries.findIndex((e) => e.id === existing.id);
           state.entries[idx] = normalized;
-          showToast("Catatan berhasil diperbarui.");
+          showToast("Catatan diperbarui.");
         } else {
           state.entries.push(normalized);
-          showToast("Makanan tersimpan ke catatan.");
+          showToast("Catatan tersimpan.");
         }
 
         persistEntries();
@@ -748,14 +762,14 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         state.entries = state.entries.filter((e) => !e.isSample);
         persistEntries();
         renderAll();
-        showToast("Data contoh telah dihapus.");
+        showToast("Data contoh dihapus.");
       }
 
       function deleteAllEntries() {
         state.entries = [];
         persistEntries();
         renderAll();
-        showToast("Semua catatan berhasil dihapus.");
+        showToast("Semua catatan dihapus.");
       }
 
       function saveSettings() {
@@ -770,14 +784,14 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         Core.saveTargets(window.localStorage, state.targets);
         populateSettingsForm();
         renderAll();
-        showToast("Target harian berhasil disimpan.");
+        showToast("Target tersimpan.");
       }
 
       function saveApiKeySetting() {
         state.apiKey = $("set-api-key").value.trim();
         Core.saveApiKey(window.localStorage, state.apiKey);
         updateAiKeyWarning();
-        showToast(state.apiKey ? "Gemini API Key tersimpan di perangkat ini." : "Gemini API Key dihapus.");
+        showToast(state.apiKey ? "API key tersimpan." : "API key dihapus.");
       }
 
       // ==================== RENDERING ====================
@@ -797,7 +811,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
       function renderAll() {
         const { calories: tCal, protein: tP, carbs: tC, fat: tF } = state.targets;
-        $("header-subtitle").textContent = `Target ${tCal.toLocaleString("id-ID")} kkal, ${tP}g P`;
+        $("header-subtitle").textContent = `Target ${tCal.toLocaleString("id-ID")} kkal, ${tP}g protein`;
 
         const df = Core.formatDateIndo(state.selectedDate);
         $("date-label").textContent = df.label;
@@ -806,15 +820,17 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         const totals = Core.calcDayTotals(state.entries, state.selectedDate);
         const remaining = tCal - totals.calories;
         const isOver = remaining < 0;
-        const pct = Math.min(100, Math.max(0, Math.round((totals.calories / tCal) * 100)));
+        const rawPct = Math.round((totals.calories / tCal) * 100);
+        const barPct = Math.min(100, Math.max(0, rawPct));
 
+        $("cal-pct").textContent = `${rawPct}% terpakai`;
         $("cal-remaining").textContent = Math.abs(remaining).toLocaleString("id-ID");
         $("cal-remaining").classList.toggle("is-over", isOver);
         $("cal-remaining-label").textContent = isOver ? "kkal melebihi target" : "kkal tersisa";
         $("cal-remaining-label").classList.toggle("is-over", isOver);
 
-        $("cal-progress-bar").setAttribute("aria-valuenow", String(pct));
-        $("cal-progress-fill").style.width = `${pct}%`;
+        $("cal-progress-bar").setAttribute("aria-valuenow", String(barPct));
+        $("cal-progress-fill").style.width = `${barPct}%`;
         $("cal-progress-fill").classList.toggle("is-over", isOver);
 
         $("cal-consumed").textContent = `${totals.calories.toLocaleString("id-ID")} kkal`;
@@ -850,7 +866,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
                 const safeName = Core.esc(item.name);
                 return `
                   <article class="meal-item">
-                    ${thumb ? `<img src="${thumb}" alt="${safeName}" width="48" height="48" class="meal-thumb" />` : ""}
+                    ${thumb ? `<img src="${thumb}" alt="${safeName}" width="50" height="50" class="meal-thumb" />` : ""}
                     <div class="meal-item-body">
                       <div class="meal-item-head">
                         <p class="meal-item-name">${safeName}</p>
@@ -858,9 +874,9 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
                       </div>
                       <div class="meal-item-meta tabular">
                         <span>${Core.esc(item.portion || "1 porsi")}</span>
-                        <span class="macro-chip-p">P ${item.protein}g</span>
-                        <span class="macro-chip-c">K ${item.carbs}g</span>
-                        <span class="macro-chip-f">L ${item.fat}g</span>
+                        <span class="macro-chip-p">Protein ${item.protein}g</span>
+                        <span>Karbo ${item.carbs}g</span>
+                        <span>Lemak ${item.fat}g</span>
                       </div>
                     </div>
                     <div class="meal-item-side">
@@ -882,16 +898,15 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
               }).join("");
 
           return `
-            <div class="meal-group">
-              <div class="meal-group-header">
-                <div class="meal-group-title">
-                  <h3>${cat.key}</h3>
-                  <span class="meal-slot-tag">${cat.slot}</span>
+            <section class="meal-section" aria-label="${cat.key}">
+              <div class="meal-section-head">
+                <div class="meal-section-title">
+                  <h2>${cat.key}</h2>
                 </div>
-                <div class="meal-group-right">
+                <div class="meal-section-meta">
                   <div class="meal-subtotal tabular">
                     <span class="meal-subtotal-cal">${catCal.toLocaleString("id-ID")} kkal</span>
-                    <span class="meal-subtotal-p">${catP}g P</span>
+                    <span class="meal-subtotal-p">${catP}g protein</span>
                   </div>
                   <button type="button" data-quick-add="${cat.key}" class="icon-btn btn-quick-add" aria-label="Tambah ${cat.key}">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -901,7 +916,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
                 </div>
               </div>
               ${itemsHtml}
-            </div>`;
+            </section>`;
         }).join("");
       }
 
@@ -944,7 +959,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         switchScanSubTab("manual");
         $("edit-entry-id").value = entry.id;
         $("form-title-text").textContent = "Edit Catatan Makanan";
-        $("form-subtitle-text").textContent = "Perubahan akan langsung memperbarui total kalori harian.";
+        $("form-subtitle-text").textContent = "Perubahan langsung memperbarui total kalori dan protein harian.";
         $("food-name").value = entry.name || "";
         $("food-portion").value = entry.portion || "";
         $("food-category").value = entry.category || "Makan Siang";
@@ -996,16 +1011,16 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
 
       function exportCSV() {
         if (state.entries.length === 0) {
-          showToast("Belum ada data untuk diekspor.", "info");
+          showToast("Belum ada catatan untuk diekspor.", "info");
           return;
         }
         downloadFile(`caltrack-catatan-${Core.todayStr()}.csv`, Core.buildCsv(state.entries), "text/csv;charset=utf-8;");
-        showToast("CSV berhasil diunduh.");
+        showToast("File CSV diunduh.");
       }
 
       function exportJSON() {
         if (state.entries.length === 0) {
-          showToast("Belum ada data untuk diekspor.", "info");
+          showToast("Belum ada catatan untuk diekspor.", "info");
           return;
         }
         const clean = {
@@ -1014,7 +1029,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
           entries: state.entries.map(({ thumb, ...rest }) => rest),
         };
         downloadFile(`caltrack-catatan-${Core.todayStr()}.json`, JSON.stringify(clean, null, 2), "application/json");
-        showToast("JSON berhasil diunduh.");
+        showToast("File JSON diunduh.");
       }
 
       // ==================== EVENT LISTENERS ====================
@@ -1030,7 +1045,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
         const delBtn = e.target.closest(".btn-del");
         if (delBtn) {
           const id = delBtn.getAttribute("data-del");
-          openConfirmModal("Hapus Catatan", "Yakin ingin menghapus makanan ini dari catatan harian?", () => deleteEntry(id), "Hapus");
+          openConfirmModal("Hapus catatan", "Catatan makanan ini akan dihapus dari tanggal yang dipilih.", () => deleteEntry(id), "Hapus");
           return;
         }
         const editBtn = e.target.closest(".btn-edit");
@@ -1122,7 +1137,7 @@ Berikan estimasi nutrisi realistis untuk 1 porsi yang tampak di foto (kalori dal
       $("btn-export-csv").addEventListener("click", exportCSV);
       $("btn-export-json").addEventListener("click", exportJSON);
       $("btn-delete-all").addEventListener("click", () => {
-        openConfirmModal("Hapus Semua Data", "Semua catatan makanan di semua tanggal akan dihapus permanen. Lanjutkan?", deleteAllEntries, "Hapus Semua");
+        openConfirmModal("Hapus semua catatan", "Seluruh catatan makanan di semua tanggal akan dihapus permanen.", deleteAllEntries, "Hapus Semua");
       });
 
       // ==================== BOOTSTRAP ====================
